@@ -1,0 +1,16 @@
+@startuml
+actor Bibliotecario
+participant BibliotecaService
+participant Membro
+participant Exemplar
+participant Emprestimo
+
+Bibliotecario -> BibliotecaService : RealizarEmprestimo(admin, matricula, codigoExemplar, dataRetirada)
+BibliotecaService -> Membro : PodeEmprestar(ativos)
+Membro --> BibliotecaService : true
+BibliotecaService -> Exemplar : PodeSerEmprestado()
+Exemplar --> BibliotecaService : true
+BibliotecaService -> Exemplar : MarcarEmprestado()
+BibliotecaService -> Emprestimo : new(id, exemplar, membro, dataRetirada)
+BibliotecaService --> Bibliotecario : Emprestimo
+@enduml

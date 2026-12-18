@@ -1,0 +1,12 @@
+@startuml
+actor Membro
+participant BibliotecaService
+participant Livro
+participant Reserva
+
+Membro -> BibliotecaService : RealizarReserva(matricula, isbn, dataReserva)
+BibliotecaService -> Livro : PossuiExemplarEmprestado()
+Livro --> BibliotecaService : true
+BibliotecaService -> Reserva : new(id, livro, membro, dataReserva)
+BibliotecaService --> Membro : Reserva
+@enduml

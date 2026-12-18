@@ -1,0 +1,21 @@
+@startuml
+actor Bibliotecario
+participant BibliotecaService
+participant Emprestimo
+participant Exemplar
+participant Membro
+participant Multa
+
+Bibliotecario -> BibliotecaService : RealizarDevolucao(admin, idEmprestimo, dataDevolucao)
+BibliotecaService -> Emprestimo : Encerrar(dataDevolucao)
+Emprestimo --> BibliotecaService : diasAtraso
+BibliotecaService -> Exemplar : MarcarDevolvido()
+alt diasAtraso > 0
+    BibliotecaService -> Membro : ObterValorMultaDiaria()
+    BibliotecaService -> Multa : Calcular(diasAtraso, valorDiario)
+    BibliotecaService -> Multa : new(id, membro, emprestimo, valor)
+    BibliotecaService --> Bibliotecario : Multa
+else
+    BibliotecaService --> Bibliotecario : null
+end
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+object Bibliotecario
+object BibliotecaService
+object Membro
+object Exemplar
+object Emprestimo
+
+Bibliotecario -- BibliotecaService : 1: RealizarEmprestimo(...)
+BibliotecaService -- Membro : 1.1: PodeEmprestar(ativos)
+BibliotecaService -- Exemplar : 1.2: PodeSerEmprestado()\n1.3: MarcarEmprestado()
+BibliotecaService -- Emprestimo : 1.4: create
+@enduml

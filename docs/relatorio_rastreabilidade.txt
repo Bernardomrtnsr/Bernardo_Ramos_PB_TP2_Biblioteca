@@ -1,0 +1,25 @@
+Relatorio de Rastreabilidade Modelo-Codigo - TP2 (26E4_5)
+Aluno: Bernardo Martins Ramos | Trilha: C# (.NET 10 SDK LTS)
+
+Correspondencia Classe -> Arquivo em src/BibliotecaTP2/:
+- TipoMembro -> Dominio/TipoMembro.cs
+- EstadoConservacao -> Dominio/EstadoConservacao.cs
+- SituacaoMulta -> Dominio/SituacaoMulta.cs
+- Membro -> Dominio/Membro.cs (classe abstrata)
+- Aluno -> Dominio/Aluno.cs (herda de Membro)
+- Professor -> Dominio/Professor.cs (herda de Membro)
+- Funcionario -> Dominio/Funcionario.cs (herda de Membro)
+- Bibliotecario -> Dominio/Bibliotecario.cs
+- Livro -> Dominio/Livro.cs (composicao com Exemplar)
+- Exemplar -> Dominio/Exemplar.cs
+- Emprestimo -> Dominio/Emprestimo.cs
+- Reserva -> Dominio/Reserva.cs
+- Multa -> Dominio/Multa.cs
+- BibliotecaService -> Servicos/BibliotecaService.cs
+- RegraBibliotecaException -> Excecoes/RegraBibliotecaException.cs
+- Program -> Program.cs
+
+Divergencias e decisoes registradas:
+1. Regra de reserva (TP2 vs TP1): o TP2 determina que a reserva so pode ser realizada para um livro que possua exemplares atualmente emprestados, nao sendo permitida quando todos os exemplares estiverem disponiveis. O modelo e o codigo aplicam exatamente essa regra em Livro.PossuiExemplarEmprestado() e BibliotecaService.RealizarReserva().
+2. RegraBibliotecaException (Excecoes/RegraBibliotecaException.cs): criada para tratar violacoes de regras de negocio nos pontos criticos (cadastro invalido, limite de 3 emprestimos, exemplar danificado/indisponivel, duplicidade de emprestimo ativo, reserva indevida e acesso administrativo).
+3. Suposicoes herdadas do TP1: multa diaria padrao de R$ 2,50 por dia corrido de atraso, prazo de 14 dias corridos e limite de 3 emprestimos simultaneos ativos para Aluno, Professor e Funcionario.

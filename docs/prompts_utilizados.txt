@@ -1,0 +1,14 @@
+Prompts Utilizados - Bernardo_Ramos_PB_TP2
+
+1. Revisao de codigo e erros:
+Escrevi as classes Java do projeto (Membro, Aluno, Professor, Funcionario, Livro, Exemplar, Emprestimo, Reserva, Multa, BibliotecaService e Main). Confere se tem algum erro de sintaxe, referencia ou acesso indevido e aponta so o que precisa ajustar, sem mudar a logica que eu fiz.
+
+2. Conferencia das regras de negocio:
+Da uma olhada nesse codigo e nos diagramas e me diz se alguma regra ficou faltando ou diferente (prazo de 14 dias, limite de 3 emprestimos, exemplar danificado, reserva so quando todos estiverem emprestados e multa por atraso).
+
+3. Revisao do texto do relatorio:
+Revise o texto base do meu relatorio de rastreabilidade para deixar a escrita mais direta e sem erro de portugues, mantendo exatamente as mesmas ideias.
+
+4. Dificuldades com o UML:
+Estou com dificuldades com o UML, me guie do zero a fazer da maneira correta e posteriormente revise e corrija meus erros quando te enviar o que eu fiz.
+

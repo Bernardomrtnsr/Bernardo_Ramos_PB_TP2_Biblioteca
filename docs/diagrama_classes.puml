@@ -1,0 +1,136 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+enum TipoMembro {
+    Aluno
+    Professor
+    Funcionario
+}
+
+enum EstadoConservacao {
+    Novo
+    Bom
+    Regular
+    Danificado
+}
+
+enum SituacaoMulta {
+    Pendente
+    Paga
+}
+
+abstract class Membro {
+    - Nome : string
+    - Matricula : string
+    - Tipo : TipoMembro
+    - CadastroValido : bool
+    + ObterValorMultaDiaria() : decimal
+    + ObterLimiteEmprestimos() : int
+    + PodeEmprestar(ativos : int) : bool
+}
+
+class Aluno {
+    + ObterValorMultaDiaria() : decimal
+    + ObterLimiteEmprestimos() : int
+}
+
+class Professor {
+    + ObterValorMultaDiaria() : decimal
+    + ObterLimiteEmprestimos() : int
+}
+
+class Funcionario {
+    + ObterValorMultaDiaria() : decimal
+    + ObterLimiteEmprestimos() : int
+}
+
+class Bibliotecario {
+    - Nome : string
+    - Registro : string
+}
+
+class Livro {
+    - Titulo : string
+    - Autor : string
+    - Isbn : string
+    - Exemplares : List<Exemplar>
+    + AdicionarExemplar(exemplar : Exemplar) : void
+    + PossuiExemplarDisponivel() : bool
+    + PossuiExemplarEmprestado() : bool
+}
+
+class Exemplar {
+    - CodigoPatrimonio : string
+    - EstadoConservacao : EstadoConservacao
+    - Disponivel : bool
+    - EmprestimoAtivo : bool
+    - Livro : Livro
+    + PodeSerEmprestado() : bool
+    + MarcarEmprestado() : void
+    + MarcarDevolvido() : void
+    + RegularizarConservacao(estado : EstadoConservacao) : void
+}
+
+class Emprestimo {
+    - Id : int
+    - Exemplar : Exemplar
+    - Membro : Membro
+    - DataRetirada : DateTime
+    - PrazoDevolucao : DateTime
+    - DataDevolucaoEfetiva : DateTime?
+    + EstaAtivo() : bool
+    + Encerrar(dataDevolucao : DateTime) : int
+}
+
+class Reserva {
+    - Id : int
+    - Livro : Livro
+    - Membro : Membro
+    - DataReserva : DateTime
+    - Ativa : bool
+    + Cancelar() : void
+}
+
+class Multa {
+    - Id : int
+    - Membro : Membro
+    - Emprestimo : Emprestimo
+    - Valor : decimal
+    - Situacao : SituacaoMulta
+    + RegistrarPagamento() : void
+    + {static} Calcular(diasAtraso : int, valorDiario : decimal) : decimal
+}
+
+class BibliotecaService {
+    - Livros : Dictionary<string, Livro>
+    - Membros : Dictionary<string, Membro>
+    - Emprestimos : List<Emprestimo>
+    - Reservas : List<Reserva>
+    - Multas : List<Multa>
+    + CadastrarLivro(admin : Bibliotecario, livro : Livro) : void
+    + CadastrarExemplar(admin : Bibliotecario, isbn : string, codigo : string, estado : EstadoConservacao) : Exemplar
+    + CadastrarMembro(admin : Bibliotecario, membro : Membro) : void
+    + ConsultarLivros(termo : string) : List<Livro>
+    + RealizarEmprestimo(admin : Bibliotecario, matricula : string, codigoExemplar : string, dataRetirada : DateTime) : Emprestimo
+    + RealizarReserva(matricula : string, isbn : string, dataReserva : DateTime) : Reserva
+    + RealizarDevolucao(admin : Bibliotecario, idEmprestimo : int, dataDevolucao : DateTime) : Multa?
+    + PagarMulta(admin : Bibliotecario, idMulta : int) : void
+}
+
+Membro <|-- Aluno
+Membro <|-- Professor
+Membro <|-- Funcionario
+Livro "1" *-- "0..*" Exemplar
+Emprestimo "0..*" --> "1" Exemplar
+Emprestimo "0..*" --> "1" Membro
+Reserva "0..*" --> "1" Livro
+Reserva "0..*" --> "1" Membro
+Multa "0..*" --> "1" Membro
+Multa "0..1" --> "1" Emprestimo
+BibliotecaService --> Bibliotecario
+BibliotecaService o-- Livro
+BibliotecaService o-- Membro
+BibliotecaService o-- Emprestimo
+BibliotecaService o-- Reserva
+BibliotecaService o-- Multa
+@enduml

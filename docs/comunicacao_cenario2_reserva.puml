@@ -1,0 +1,10 @@
+@startuml
+object Membro
+object BibliotecaService
+object Livro
+object Reserva
+
+Membro -- BibliotecaService : 1: RealizarReserva(...)
+BibliotecaService -- Livro : 1.1: PossuiExemplarEmprestado()
+BibliotecaService -- Reserva : 1.2: create
+@enduml
